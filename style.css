@@ -151,3 +151,73 @@ main {
     background: #667eea;
     color: white;
 }
+/* ... Keep Part 1 & 2 styles ... */
+
+/* Toggle Buttons */
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 0.5rem;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.toggle-btn:hover {
+    background: #e9ecef;
+    border-color: #667eea;
+}
+
+/* Visibility Logic */
+.ingredients-container, .steps-container {
+    display: none; /* Hidden by default */
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.ingredients-container.visible, .steps-container.visible {
+    display: block; /* Shown when active */
+}
+
+.ingredients-container { background: #f8f9fa; }
+.steps-container { background: #f0f8ff; }
+
+/* Nested Steps Styling */
+.steps-list, .substeps-list {
+    list-style: none;
+    padding: 0;
+}
+
+.steps-list > li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+/* The number circle for main steps */
+.steps-list > li::before {
+    content: "•"; /* Fallback or use counters as in your guide */
+    position: absolute;
+    left: 0;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.substeps-list {
+    margin-left: 1rem;
+    border-left: 2px solid #667eea;
+    padding-left: 1rem;
+    margin-top: 0.5rem;
+}
